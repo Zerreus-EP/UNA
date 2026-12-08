@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Estudiantil UNA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PANTALLA 1: SELECTOR MINIMALISTA DE CARRERA -->
+  <main id="view-select" class="screen-center hidden" aria-label="Selección de carrera">
+    <section class="minimal-card">
+      <span class="pill">Kit Estudiantil UNA</span>
+      <h1>Selecciona tu carrera</h1>
+      <p class="muted">
+        Elige tu carrera para acceder directo a tus semestres, planes de curso, guías y libros.
+      </p>
+
+      <div class="field">
+        <label for="career-select" class="sr-only">Carrera UNA</label>
+        <select id="career-select" aria-label="Carrera UNA">
+          <option value="">— Elige una carrera —</option>
+        </select>
+      </div>
+
+      <button id="btn-accept" class="btn btn-primary btn-full" disabled>Aceptar</button>
+
+      <p class="tiny-note">
+        Herramienta no oficial creada por estudiantes para ahorrar tiempo.
+        Verifica siempre en el
+        <a id="link-blog-intro" href="https://unaclzacademica.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog Oficial UNA Zulia</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- PANTALLA 2: ADVERTENCIA Y CONFIRMACIÓN -->
+  <main id="view-confirm" class="screen-center hidden" aria-label="Confirmación y aviso">
+    <section class="minimal-card">
+      <span class="pill pill-warn">Aviso importante</span>
+      <h1>Antes de continuar</h1>
+
+      <div class="notice-box">
+        <p>
+          <strong>Herramienta no oficial:</strong> este espacio fue creado por estudiantes para organizar el material y ahorrarte tiempo. No sustituye los canales oficiales de la Universidad Nacional Abierta.
+        </p>
+        <p class="notice-links">
+          Verifica siempre fechas, inscripciones y entregas en:
+          <a href="https://unaclzacademica.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog UNA Zulia</a> ·
+          <a href="https://subprogramadisenoacademicouna826543778.wordpress.com/" target="_blank" rel="noopener noreferrer">Diseño Académico (TP/TSP)</a> ·
+          <a href="https://materialinstruccionalunagratis.wordpress.com/about/" target="_blank" rel="noopener noreferrer">Material Instruccional</a> ·
+          <a href="https://unasec.una.edu.ve" target="_blank" rel="noopener noreferrer">UNASEC</a>
+        </p>
+      </div>
+
+      <p class="confirm-career">
+        Carrera seleccionada: <strong id="confirm-career-name">—</strong>
+      </p>
+      <p class="muted small">
+        Al pulsar <strong>Siguiente</strong>, esta carrera quedará guardada permanentemente en este navegador para entrar directo a tu pensum y evitar cambios accidentales.
+      </p>
+
+      <div class="actions-row">
+        <button id="btn-back" class="btn btn-ghost">← Cambiar</button>
+        <button id="btn-next" class="btn btn-primary">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PANTALLA 3: PENSUM DE LA CARRERA -->
+  <div id="view-app" class="app-shell hidden">
+    <div class="top-notice">
+      <div class="container top-notice-inner">
+        <span>Herramienta estudiantil no oficial · Verifica en:</span>
+        <nav class="top-links" aria-label="Enlaces oficiales UNA">
+          <a href="https://unaclzacademica.blogspot.com/" target="_blank" rel="noopener noreferrer">Blog Zulia</a>
+          <a href="https://subprogramadisenoacademicouna826543778.wordpress.com/" target="_blank" rel="noopener noreferrer">Diseño Académico</a>
+          <a href="https://materialinstruccionalunagratis.wordpress.com/about/" target="_blank" rel="noopener noreferrer">Material UNA</a>
+          <a href="https://unasec.una.edu.ve" target="_blank" rel="noopener noreferrer">UNASEC</a>
+        </nav>
+      </div>
+    </div>
+
+    <header class="app-header">
+      <div class="container">
+        <div class="header-title">
+          <span id="career-code-badge" class="code-badge">000</span>
+          <div>
+            <h1 id="career-title">Carrera</h1>
+            <p id="career-stats" class="muted small"></p>
+          </div>
+        </div>
+
+        <div id="career-quick-actions" class="quick-actions" aria-label="Documentos generales de la carrera"></div>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar materia por código o nombre…"
+            autocomplete="off"
+          >
+          <button id="btn-toggle-all" class="btn btn-ghost btn-sm" type="button">Expandir todo</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <div id="semesters-container" class="semesters-list"></div>
+
+      <section class="support-section" aria-labelledby="support-heading">
+        <h2 id="support-heading">Apoyo oficial: TP, TSP y verificación</h2>
+        <p class="muted small">
+          Los Trabajos Sustitutivos de Prueba (TSP) se publican a partir de la 5ta semana del lapso y su fecha de entrega figura dentro de cada instructivo.
+        </p>
+        <div id="support-links" class="support-grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <p class="muted small">Kit estudiantil no oficial · Organizado según Pensum UNA 2025</p>
+
+        <div id="reset-area" class="reset-area">
+          <button id="btn-reset-step1" class="btn-link" type="button">Reiniciar carrera</button>
+          <div id="reset-confirm-box" class="reset-confirm hidden">
+            <span>¿Cambiar de carrera?</span>
+            <button id="btn-reset-cancel" class="btn btn-ghost btn-xs" type="button">Cancelar</button>
+            <button id="btn-reset-step2" class="btn btn-danger btn-xs" type="button">Confirmar reinicio</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ESTADO DE ERROR (p. ej. fallo al cargar datos.json) -->
+  <main id="view-error" class="screen-center hidden">
+    <section class="minimal-card">
+      <span class="pill pill-warn">No se pudo cargar datos.json</span>
+      <h1>Abre la app desde un servidor local o web</h1>
+      <p class="muted small" id="error-detail">
+        Tu navegador bloqueó la lectura de <code>datos.json</code> en modo archivo local (<code>file://</code>).
+      </p>
+      <p class="muted small">
+        En PC puedes ejecutar <code>python3 -m http.server 8000</code> en esta carpeta y abrir <code>http://localhost:8000</code>, o publicarla en GitHub Pages / Netlify.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

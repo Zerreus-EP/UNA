@@ -1,0 +1,8 @@
+# Excluir libros pesados (se alojan en tu propio Google Drive)
+**/02 - Libros/
+
+# Excluir archivos de referencia general / sistema
+CARPETA CENTRAL DE REFERENCIA/
+PENSUM UNA COMPLETO junio 2025 (1).pdf
+.DS_Store
+Thumbs.db
