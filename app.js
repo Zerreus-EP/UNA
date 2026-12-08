@@ -58,7 +58,7 @@
   }
 
   function populateSelect() {
-    els.careerSelect.innerHTML = '<option value="">— Elige una carrera —</option>';
+    els.careerSelect.innerHTML = '<option value="">— Toca aquí para elegir tu carrera —</option>';
     appData.carreras.forEach((c) => {
       const opt = document.createElement("option");
       opt.value = c.codigo;
@@ -84,7 +84,7 @@
 
     if (career.recursos.guiaRapida) {
       links.push({
-        label: "Guía Rápida",
+        label: "1. Guía Rápida",
         href: encodePath(career.recursos.guiaRapida),
         primary: true,
         download: false,
@@ -92,7 +92,7 @@
     }
     if (career.recursos.pensumOficial) {
       links.push({
-        label: "Pensum Oficial",
+        label: "2. Pensum Oficial",
         href: encodePath(career.recursos.pensumOficial),
         primary: false,
         download: false,
@@ -100,14 +100,14 @@
     }
     if (career.recursos.plantillaApa) {
       links.push({
-        label: "Plantilla APA (.docx)",
+        label: "3. Plantilla APA (Word)",
         href: encodePath(career.recursos.plantillaApa),
         primary: false,
         download: true,
       });
     }
     links.push({
-      label: hasCustomDrive(career) ? "Biblioteca de Libros (Drive) ↗" : "Libros en Drive UNA ↗",
+      label: hasCustomDrive(career) ? "4. Libros en tu Drive ↗" : "4. Libros en Drive UNA ↗",
       href: getCareerDriveUrl(career),
       primary: false,
       download: false,
@@ -220,14 +220,14 @@
         actions.className = "subject-actions";
 
         if (m.planCurso) {
-          const label = m.codigo === "011" ? "Guía Oficial" : "Plan de Curso";
+          const label = m.codigo === "011" ? "Guía Oficial" : "Plan Oficial";
           actions.appendChild(createActionLink(label, encodePath(m.planCurso)));
         }
         if (m.guiaEstudio) {
-          actions.appendChild(createActionLink("Guía de Estudio", encodePath(m.guiaEstudio)));
+          actions.appendChild(createActionLink("Guía Resumida", encodePath(m.guiaEstudio)));
         }
         if (m.chuleta) {
-          actions.appendChild(createActionLink("Chuleta", encodePath(m.chuleta), "chuleta"));
+          actions.appendChild(createActionLink("Chuleta (Fórmulas)", encodePath(m.chuleta), "chuleta"));
         }
 
         let booksDrawer = null;
@@ -300,9 +300,9 @@
     }
     currentCareer = career;
     allExpanded = false;
-    els.btnToggleAll.textContent = "Expandir todo";
+    els.btnToggleAll.textContent = "Abrir todos los semestres";
     els.searchInput.value = "";
-    document.title = `${career.codigo} ${career.nombre} · Kit UNA`;
+    document.title = `${career.codigo} ${career.nombre} · Kit UNA (Beta)`;
 
     els.careerCodeBadge.textContent = career.codigo;
     els.careerTitle.textContent = career.nombre;
@@ -352,7 +352,7 @@
 
     els.btnToggleAll.addEventListener("click", () => {
       allExpanded = !allExpanded;
-      els.btnToggleAll.textContent = allExpanded ? "Contraer todo" : "Expandir todo";
+      els.btnToggleAll.textContent = allExpanded ? "Cerrar todos" : "Abrir todos los semestres";
       const blocks = els.semestersContainer.querySelectorAll("details.semester-block");
       blocks.forEach((d) => {
         d.open = allExpanded;

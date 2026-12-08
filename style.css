@@ -79,7 +79,7 @@ a:hover {
 
 .minimal-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 470px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -88,13 +88,25 @@ a:hover {
 
 .minimal-card h1 {
   margin: 12px 0 8px;
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .minimal-card p {
   margin: 0 0 16px;
+}
+
+.lead {
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 .pill {
@@ -114,17 +126,30 @@ a:hover {
   color: var(--warn-text);
 }
 
+.pill-beta {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
 .field {
-  margin: 18px 0 14px;
+  margin: 18px 0 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
 }
 
 select {
   width: 100%;
-  padding: 11px 12px;
-  font-size: 0.95rem;
+  padding: 13px 14px;
+  font-size: 1rem;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
   outline: none;
   cursor: pointer;
@@ -312,8 +337,25 @@ select:focus {
 
 .app-header h1 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: 1.32rem;
   letter-spacing: -0.02em;
+}
+
+.title-with-beta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.helper-hint {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
 .app-header p {
